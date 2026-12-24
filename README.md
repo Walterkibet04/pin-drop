@@ -56,7 +56,7 @@ Laptop speakers can't place a sound to one side very well, so speaker mode works
 
 ## How it was made
 
-In WebStorm, with Junie and Claude. [AI_SHOWCASE.md](AI_SHOWCASE.md) says who did what, and what went wrong.
+In WebStorm, with help from AI tools. [AI_SHOWCASE.md](AI_SHOWCASE.md) tells how I worked, what each test run changed, and what went wrong.
 
 ## Licence
 

@@ -1,20 +1,26 @@
 # How Pin Drop was made
 
-I made Pin Drop for the Cloud9 x JetBrains "Sky's the Limit" hackathon, in WebStorm, with two AI tools: Junie, which is JetBrains' coding agent, and Claude. This page says who did what, including what went wrong.
+Pin Drop is my solo entry for the Cloud9 x JetBrains "Sky's the Limit" hackathon. I made it in WebStorm.
 
-## Who did what
+I worked in a loop. I decided what the game needed next, gave that job to an AI tool, played the result, and decided again. Junie, the coding agent in WebStorm, built the four features that turn Pin Drop into a booth game. Claude helped with the design, the code and the reviews.
 
-| | |
-|---|---|
-| **Me** | Picked the idea, set up the project in WebStorm, gave Junie each job, played every version and decided what to do next |
-| **Claude** | Suggested the idea, wrote the first version and most of the game code, wrote Junie's job files, reviewed what Junie built and fixed what was wrong |
-| **Junie** (Lite, in WebStorm) | Built the four things that turn it into a booth game: the top ten, the second screen, the reset for the next player and the live photos, each with its own tests |
+## What playing it changed
 
-## How the work with Junie went
+The game got better every time I played it. My first three runs show how.
+
+| My run | Score | What it showed | What changed |
+|---|---|---|---|
+| 1 | 1,230 | I was guessing where people were, and I didn't know when to click | Practice now starts with the lights on, the edge of the screen lights up on the side the steps come from, and the mouse arrow is hidden while you play |
+| 2 | 2,530 | I found people, but I clicked too early. My best photo was taken from about 7 metres away | The camera beeps like a parking sensor, slow when they are far away and fast when it is time. Practice no longer lets you click early |
+| 3 | 4,120 | I caught all six and waited well, but I lost points for framing without knowing why | The photo says "Off centre", and each beep comes from the side the person is on |
+
+While the game is being developed, it keeps notes on each run in the browser: how far away people were, how long they took to find and how well they were framed. That is how a run turned into a list of things to fix.
+
+## How I worked with Junie
 
 Every job is a file in [`.junie/tasks`](.junie/tasks). They all have the same parts: what people see, how to build it, which files to leave alone, which tests to add, and when it counts as finished. The rules for the whole project are in [`.junie/AGENTS.md`](.junie/AGENTS.md). For example, the game has to work with no internet connection, and the flash can never fire too often, because that could hurt someone with photosensitive epilepsy.
 
-Each job got a new Junie session, so it read the code as it was that day. After each one, Claude read Junie's changes line by line, tried them in a real browser and fixed what was wrong before the next job started.
+I started a new Junie session for each job, so it read the code as it was that day. After each one, the changes were read line by line and tried in a real browser, and anything wrong was fixed before the next job started.
 
 | Job | What Junie built | What the review found |
 |---|---|---|
@@ -25,19 +31,9 @@ Each job got a new Junie session, so it read the code as it was that day. After 
 
 Junie was good at the logic. It followed the job files closely, left alone what it was told to leave alone, and said so when it hadn't tried something in a browser. What needed the most work was how things looked, because it wrote the pages without seeing them.
 
-## What playing it changed
-
-| My run | Score | What it showed | What changed |
-|---|---|---|---|
-| 1 | 1,230 | I was guessing where people were, and I didn't know when to click | Practice now starts with the lights on, the edge of the screen lights up on the side the steps come from, and the mouse arrow is hidden while you play |
-| 2 | 2,530 | I found people, but I clicked too early. My best photo was taken from about 7 metres away | The camera beeps like a parking sensor, slow when they are far away and fast when it is time. Practice no longer lets you click early |
-| 3 | 4,120 | I caught all six and waited well, but I lost points for framing without knowing why | The photo says "Off centre", and each beep comes from the side the person is on |
-
-While the game is being developed, it keeps notes on each run in the browser: how far away people were, how long they took to find and how well they were framed. That is how a run turned into a list of things to fix.
-
 ## Tools
 
 - **WebStorm 2026.3** for the project, the npm scripts and the game server
 - **Junie Lite** for the four jobs above
-- **Claude** for the design, most of the code, and the reviews
+- **Claude** for help with design, code and reviews
 - **Vite, TypeScript, three.js and Vitest** in the game itself

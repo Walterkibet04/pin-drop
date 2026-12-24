@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pin Drop</title>
+<meta name="description" content="A one-minute game you play by ear. Listen for the footsteps, turn, and take the photo.">
+<link rel="icon" type="image/svg+xml" href="/pin.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+<canvas id="view"></canvas>
+<canvas id="shot"></canvas>
+<div id="white"></div>
+
+<main id="start">
+  <h1 aria-label="Pin Drop"><span aria-hidden="true">P<svg class="pin" viewBox="0 0 40 120"><path d="M18.2 24 19.5 118h1L21.8 24z" fill="#f3f1ec"/><circle cx="20" cy="18" r="17" fill="#ff3126"/><ellipse cx="14" cy="11.5" rx="5.4" ry="3.7" fill="#fff" opacity=".85" transform="rotate(-36 14 11.5)"/></svg>n Drop</span></h1>
+  <p>The arena is dark and someone is after the trophy. Listen for their footsteps, turn to face them and take their picture. The closer you let them get, the better the photo.</p>
+  <div class="row"><button id="phones">Play with headphones</button><button id="speakers" class="alt">Play on speakers</button></div>
+  <div class="small"><span id="best">Takes about a minute.</span><span>Every photo is one bright flash.</span><label><input type="checkbox" id="soft">Softer flash</label><a href="wall.html" target="_blank" rel="noopener">Open the second screen</a></div>
+</main>
+
+<div id="hud" hidden>
+  <div id="frame"><i></i><i></i><i></i><i></i><b></b><div id="ticks"></div><p id="distance"></p></div>
+  <ol id="film" aria-hidden="true"></ol>
+  <p id="lamp"><span></span><em>Flash ready</em></p>
+  <p id="say" aria-live="polite"></p>
+  <div id="ear-left" class="ear"></div>
+  <div id="ear-right" class="ear"></div>
+  <div id="tray">
+    <button id="assist" aria-pressed="false">Show sound</button>
+    <button id="skip">Skip practice</button>
+    <button id="quit">Quit</button>
+  </div>
+</div>
+<div id="mark" hidden><svg aria-hidden="true"></svg><p id="note" class="hand" aria-live="polite"></p></div>
+
+<section id="sheet" hidden><div>
+  <header><div><h2 id="head"></h2><p id="line"></p>
+    <form id="top-ten-form" hidden>
+      <label for="top-ten-name">Your name</label>
+      <input id="top-ten-name" name="name" type="text" maxlength="12" autocomplete="off">
+      <button type="submit">Pin it up</button>
+    </form>
+  </div><div id="total"></div></header>
+  <div id="prints"></div>
+  <div class="row"><button id="again">Play again</button><button id="home" class="alt">Next player</button><p id="record"></p><p id="leaving" hidden></p></div>
+  <section id="top-ten" aria-labelledby="top-ten-title"><h3 id="top-ten-title">Top ten</h3><ol></ol><p>No names yet. Yours could be the first.</p></section>
+</div></section>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

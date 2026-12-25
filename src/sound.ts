@@ -51,8 +51,15 @@ export class Sound {
       this.resume();
       return;
     }
+    if (!context) this.playInSilentMode();
     this.context = context ?? new AudioContext();
     this.wire(this.context);
+  }
+
+  /** An iPhone in silent mode mutes this game unless the page says that sound is the point. Other browsers don't have this. */
+  private playInSilentMode(): void {
+    const { audioSession } = navigator as Navigator & { audioSession?: { type: string } };
+    if (audioSession) audioSession.type = 'playback';
   }
 
   pause(): void {

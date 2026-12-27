@@ -2,7 +2,7 @@
 
 Pin Drop is my solo entry for the Cloud9 x JetBrains "Sky's the Limit" hackathon. I made it in WebStorm.
 
-I worked in a loop. I decided what the game needed next, gave that job to an AI tool, played the result, and decided again. Junie, the coding agent in WebStorm, built the six features that turn Pin Drop into a booth game. Claude helped with the design, the code and the reviews.
+I worked in a loop. I decided what the game needed next, gave that job to an AI tool, played the result, and decided again. Junie, the coding agent in WebStorm, built the six features that turn Pin Drop into a booth game. Another AI assistant helped with the design, the code and the reviews.
 
 ## What playing it changed
 
@@ -39,5 +39,5 @@ Junie was good at the logic. It followed the job files closely, left alone what 
 
 - **WebStorm 2026.3** for the project, the npm scripts and the game server
 - **Junie Lite** for the six jobs above
-- **Claude** for help with design, code and reviews
+- **Another AI assistant** for help with design, code and reviews
 - **Vite, TypeScript, three.js and Vitest** in the game itself

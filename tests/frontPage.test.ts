@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEG, inMetres } from '../src/maths';
 import {
-  PUBLIC_HOME, frontPageAddress, printedAddress, readLink, wordsFor, writeLink, type FrontPage,
+  PUBLIC_HOME, dareAddress, frontPageAddress, printedAddress, readLink, wordsFor, writeLink, type FrontPage,
 } from '../src/frontPage';
 
 const page: FrontPage = {
@@ -30,6 +30,11 @@ describe('front page links', () => {
 
   it.each(['http://localhost:5173/', 'file:///C:/pin-drop/index.html'])('uses the public address from %s', (here) => {
     expect(frontPageAddress('shot', here)).toBe(`${PUBLIC_HOME}page.html#shot`);
+  });
+
+  it('marks the address for a friend', () => {
+    expect(dareAddress('shot', 'https://example.com/pin-drop/page.html#other')).toBe('https://example.com/pin-drop/page.html?dare#shot');
+    expect(dareAddress('shot', 'http://localhost:5173/page.html#other')).toBe(`${PUBLIC_HOME}page.html?dare#shot`);
   });
 
   it.each([
@@ -65,8 +70,21 @@ describe('front page links', () => {
     });
   });
 
-  it.each(['Wal.ter', 'Walter Smith', 'Zoë', '😀'])('keeps the name %s', (name) => {
+  it.each(['', 'Wal.ter', 'Walter Smith', "Zoë O'Neil", 'Bob.', 'Ann (12)', '😀'])('keeps the name "%s"', (name) => {
     expect(readLink(writeLink({ ...page, name }))?.name).toBe(name);
+  });
+
+  it.each(['', 'Bob.', 'Ann!', 'Ann (12)', "O'"])('has nothing in the link that a chat app cuts off, for "%s"', (name) => {
+    for (const cat of [undefined, page.shot.cat]) {
+      const link = writeLink({ ...page, name, shot: { ...page.shot, cat } });
+      expect(link).not.toContain('..');
+      expect(link).toMatch(/^[\w%.~-]*\w$/);
+    }
+  });
+
+  it('still reads the first links, which left out the cat and ended in a full stop', () => {
+    expect(readLink('5.-170.275.0.50.-185...6.4820.20261226.Walter')).toMatchObject({ name: 'Walter', total: 4820 });
+    expect(readLink('5.-170.275.0.50.-185...6.4820.20261226.')).toMatchObject({ name: '', caught: 6 });
   });
 
   it('keeps a twelve-character name in a short link', () => {
@@ -76,7 +94,8 @@ describe('front page links', () => {
   it.each([
     '',
     'plain words',
-    '0.0.250.0.0.0...4.4820.20261226',
+    '0.0.250.0.0.0.0.0.4.4820',
+    '0.0.250.0.0.0.900.10.4.4820.20261226.Walter',
     '6.0.250.0.0.0...4.4820.20261226.Walter',
     '0.0.0.0.0.0...4.4820.20261226.Walter',
     '0.0.250.0.0.0...4.99999.20261226.Walter',

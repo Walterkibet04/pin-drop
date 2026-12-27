@@ -1,4 +1,5 @@
 import { DEG, inMetres, wrapAngle } from './maths';
+import { readName, writeName } from './names';
 import type { IntruderId } from './people';
 
 /** Where phones find the front page when the game itself isn't on the web, as at a booth with no connection. */
@@ -9,6 +10,9 @@ const homeOf = (here: string): string => (here.startsWith('https://') ? new URL(
 
 /** The address behind the code on the results. `here` is the game's own address. */
 export const frontPageAddress = (link: string, here: string): string => `${homeOf(here)}page.html#${link}`;
+
+/** The address for a friend. The same page, with playing first instead of sharing. */
+export const dareAddress = (link: string, here: string): string => `${homeOf(here)}page.html?dare#${link}`;
 
 /** The address in the corner of the front page, for anyone who only gets to see the picture. */
 export const printedAddress = (here: string): string => homeOf(here).replace(/^https:\/\/|\/$/g, '');
@@ -61,12 +65,13 @@ export function writeLink(page: FrontPage): string {
     String(Math.round(shot.turn * 100)),
     String(Math.round(shot.sway * 100)),
     tenthsOfADegree(shot.heading),
-    shot.cat ? tenthsOfADegree(shot.cat.bearing) : '',
-    shot.cat ? String(Math.round(shot.cat.distance * 100)) : '',
+    // No cat is a cat at distance 0. Empty parts would put dots side by side, and some apps end a link there.
+    shot.cat ? tenthsOfADegree(shot.cat.bearing) : '0',
+    shot.cat ? String(Math.round(shot.cat.distance * 100)) : '0',
     String(page.caught),
     String(page.total),
     page.date.replaceAll('-', ''),
-    encodeURIComponent(page.name),
+    ...(page.name ? [writeName(page.name)] : []),
   ];
   return fields.join('.');
 }
@@ -74,7 +79,7 @@ export function writeLink(page: FrontPage): string {
 /** Reads a link from outside the game, so every field is checked before use. */
 export function readLink(text: string): FrontPage | undefined {
   const fields = (text.startsWith('#') ? text.slice(1) : text).split('.');
-  if (fields.length < 12) return undefined;
+  if (fields.length < 11) return undefined;
 
   const [whoText, bearingText, distanceText, turnText, swayText, headingText,
     catBearingText, catDistanceText, caughtText, totalText, dateText] = fields;
@@ -96,18 +101,11 @@ export function readLink(text: string): FrontPage | undefined {
   if (total === undefined || !within(total, 0, 6000)) return undefined;
   if (!validDate(dateText)) return undefined;
 
-  let name: string;
-  try {
-    name = decodeURIComponent(fields.slice(11).join('.'));
-  } catch {
-    return undefined;
-  }
-  if (Array.from(name).length > 12) return undefined;
+  const name = readName(fields.slice(11).join('.'));
+  if (name === undefined) return undefined;
 
   let cat: Shot['cat'];
-  if (catBearingText === '' && catDistanceText === '') {
-    cat = undefined;
-  } else {
+  if (Number(catDistanceText) !== 0) {
     const catBearing = integer(catBearingText);
     const catDistance = integer(catDistanceText);
     if (catBearing === undefined || !within(catBearing / 10, -180, 180)) return undefined;

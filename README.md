@@ -6,7 +6,7 @@ A one-minute game you play by ear. The arena is dark and someone is after the tr
 
 | What the player sees | What the crowd sees |
 |---|---|
-| ![The start screen, with a burglar in a striped jumper caught by the flash behind the title](docs/player.jpg) | ![A photo of a cloud with arms, pinned up large, with "Front page!" written above it](docs/crowd.jpg) |
+| ![The start screen, with a burglar in a striped jumper caught by the flash behind the title](public/player.jpg) | ![A photo of a cloud with arms, pinned up large, with "Front page!" written above it](docs/crowd.jpg) |
 
 Made for a booth at an esports event: a run takes about a minute, the game explains itself, it needs no internet connection, it gets ready for the next player on its own, and every player leaves with a front page to share.
 
@@ -50,9 +50,9 @@ Every run ends with a front page: the player's best photo, a headline and their 
 
 Nothing is uploaded. The link holds only a few numbers, such as who was there, how far away they were and where the camera was pointing, and the page takes the same photo again from those.
 
-The button on someone's front page, such as **Beat 4,820**, starts a game against their score. The results then say who is ahead.
+**Share the picture** sends the front page as a picture. **Dare a friend** sends a link to it instead. The friend sees the same page with a button such as **Beat 4,820**, which starts a game against that score, and the results say who is ahead.
 
-If you put your own copy online, change `PUBLIC_HOME` in `src/frontPage.ts`. Without a connection, the code points there.
+If you put your own copy online, change `PUBLIC_HOME` in `src/frontPage.ts`. Without a connection, the code points there. The `og:image` lines in `index.html` and `page.html` need the new address too, because chat apps show that picture next to a link.
 
 ## At an event
 

@@ -17,10 +17,21 @@ import { setDare, signTypedName } from './results';
 import { Sound } from './sound';
 import { Stage } from './stage';
 
-const stage = new Stage(find('#view'), find('#shot'), find('#white'));
+const stage = buildStage();
 const sound = new Sound();
 const hud = new Hud();
 const game = new Game(stage, sound, hud);
+
+/** Some work computers have 3D graphics switched off. Say so, instead of showing buttons that do nothing. */
+function buildStage(): Stage {
+  try {
+    return new Stage(find('#view'), find('#shot'), find('#white'));
+  } catch (error) {
+    find('#no-3d').hidden = false;
+    for (const part of ['#start .row', '#start .small']) find(part).hidden = true;
+    throw error;
+  }
+}
 
 /** At a booth, with ?event in the address, nothing on screen leads away from the game. */
 const isEvent = new URLSearchParams(window.location.search).has('event');

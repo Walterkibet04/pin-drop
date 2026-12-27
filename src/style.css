@@ -25,6 +25,7 @@ a.button.alt{background:none;color:var(--paper);box-shadow:inset 0 0 0 2px var(-
 #start h1 .pin{height:.87em;width:.29em;margin:0 .012em 0 .03em;vertical-align:-.115em;animation:drop .7s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes drop{from{transform:translateY(-120vh)}}
 #start p{margin:0;max-width:34em;font-size:clamp(17px,2.1vw,21px);text-wrap:pretty}
+#start #no-3d{margin:20px 0;font-weight:700}
 #start #dare{margin:26px 0 0;color:var(--red);transform:rotate(-3deg);transform-origin:left center;line-height:.9;font-size:clamp(34px,4.6vw,52px)}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 20px}
 #start .small{font-size:15px;color:var(--soft);max-width:56em;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}
@@ -34,15 +35,17 @@ a.button.alt{background:none;color:var(--paper);box-shadow:inset 0 0 0 2px var(-
 /* Phones: no second screen to open. Held sideways there is little height, so everything moves closer together. */
 @media(max-width:700px),(max-height:440px){#start .small .way-out{display:none}}
 @media(max-height:440px){#start{padding-block:12px}#start h1{font-size:50px}#start p{max-width:none;font-size:15px;line-height:1.35}#start #dare{margin:27px 0 0;font-size:30px}#start .row{margin:13px 0 5px}}
+/* Where the frame starts, and how far apart its marks are. The viewfinder sets both to fit the screen. */
+:root{--frame-top:15vh;--tick:30px}
 #hud{position:fixed;inset:0;pointer-events:none;transition:opacity .2s}
 #hud.dim{opacity:.0}
 #frame{position:absolute;color:var(--ember);transition:transform .12s,color .12s}
 #frame.looking{color:var(--soft);transform:scale(.985)}
 #frame.found{color:var(--paper);transform:scale(.955)}
-#frame i{position:absolute;width:34px;height:34px;border:3px solid;border-width:3px 0 0 3px}
+#frame i{position:absolute;width:34px;height:34px;border-style:solid;border-width:3px 0 0 3px}
 #frame i:nth-child(2){right:0;transform:rotate(90deg)}#frame i:nth-child(3){right:0;bottom:0;transform:rotate(180deg)}#frame i:nth-child(4){bottom:0;transform:rotate(270deg)}
 #frame b{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;background:linear-gradient(currentColor,currentColor) 50%/22px 2px no-repeat,linear-gradient(currentColor,currentColor) 50%/2px 22px no-repeat}
-#ticks{position:absolute;left:12%;right:12%;bottom:12px;height:12px;background:repeating-linear-gradient(90deg,currentColor 0 2px,#0000 2px var(--tick,30px));-webkit-mask:linear-gradient(90deg,#0000,#000 30% 70%,#0000);mask:linear-gradient(90deg,#0000,#000 30% 70%,#0000)}
+#ticks{position:absolute;left:12%;right:12%;bottom:12px;height:12px;background:repeating-linear-gradient(90deg,currentColor 0 2px,#0000 2px var(--tick));-webkit-mask:linear-gradient(90deg,#0000,#000 30% 70%,#0000);mask:linear-gradient(90deg,#0000,#000 30% 70%,#0000)}
 #film{position:absolute;left:max(4vw,16px);top:18px;margin:0;padding:0;list-style:none;display:flex;gap:9px}
 #film .pin{width:14px;height:42px;opacity:.28;filter:grayscale(1)}
 #film .now .pin{opacity:.75}#film .got .pin{opacity:1;filter:none}
@@ -50,9 +53,9 @@ a.button.alt{background:none;color:var(--paper);box-shadow:inset 0 0 0 2px var(-
 #lamp em{font-style:normal}
 #lamp span{width:13px;height:13px;border-radius:50%;background:#3a1512}
 #lamp.ok span{background:var(--red);box-shadow:0 0 14px 3px #ff312688}
-#say{position:absolute;left:50%;top:calc(var(--frame-top,15vh) + 14px);width:max-content;max-width:min(86vw,680px);margin:0;padding:10px 18px 12px;border-radius:4px;background:#070405d9;transform:translateX(-50%);text-align:center;font-size:clamp(20px,2.4vw,29px);line-height:1.25;font-weight:700;text-wrap:balance}
+#say{position:absolute;left:50%;top:calc(var(--frame-top) + 14px);width:max-content;max-width:min(86vw,680px);margin:0;padding:10px 18px 12px;border-radius:4px;background:#070405d9;transform:translateX(-50%);text-align:center;font-size:clamp(20px,2.4vw,29px);line-height:1.25;font-weight:700;text-wrap:balance}
 #say:empty{display:none}
-@media(max-aspect-ratio:1){#say{top:auto;bottom:calc(100% - var(--frame-top,15vh) + 14px)}}
+@media(max-aspect-ratio:1){#say{top:auto;bottom:calc(100% - var(--frame-top) + 14px)}}
 #hud.practice :is(#film,#lamp,#assist){visibility:hidden}
 #distance{position:absolute;left:0;right:0;bottom:14%;margin:0;text-align:center;font-weight:900;font-size:34px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-shadow:0 0 18px #000,0 0 4px #000}
 #distance.close{color:var(--red)}

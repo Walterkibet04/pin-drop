@@ -24,7 +24,9 @@ Run the last two before calling a task finished.
 - `src/press.ts`: draws the front page as a picture
 - `src/code.ts`: the code that phones scan
 - `src/dare.ts`: a friend's score to beat, as pure functions
-- `page.html`, `src/page.ts` and `src/page.css`: the page that shows a front page and shares it
+- `src/names.ts`: how a player's name is written into a link and read back
+- `page.html`, `src/page.ts` and `src/page.css`: the page that shows a front page. The player can share it, and a friend can play against it
+- `public/player.jpg`: the picture that chat apps show next to a link to the game
 - `src/topTen.ts`: the names and scores saved on this computer, shared with the second screen
 - `src/live.ts`: photos and totals sent to the second screen while someone plays
 - `wall.html`, `src/wall.ts` and `src/wall.css`: the top ten shown to the crowd

@@ -1,17 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { dareNote, dareResult, readDare } from '../src/dare';
+import { dareNote, dareResult, readDare, writeDare } from '../src/dare';
 
 describe('dare links', () => {
   it.each(['beat=4820.Walter', '#beat=4820.Walter'])('reads %s', (text) => {
     expect(readDare(text)).toEqual({ score: 4820, name: 'Walter' });
   });
 
-  it('reads an empty name', () => {
-    expect(readDare('beat=4820.')).toEqual({ score: 4820, name: '' });
+  it.each(['beat=4820', 'beat=4820.'])('reads %s, without a name', (text) => {
+    expect(readDare(text)).toEqual({ score: 4820, name: '' });
   });
 
-  it.each(['Wal.ter', 'Walter Smith', 'Zoë'])('reads the name %s', (name) => {
-    expect(readDare(`beat=4820.${encodeURIComponent(name)}`)?.name).toBe(name);
+  it.each(['', 'Wal.ter', 'Walter Smith', "Zoë O'Neil", 'Bob.'])('writes and reads the name "%s"', (name) => {
+    const text = writeDare({ score: 4820, name });
+    expect(readDare(text)).toEqual({ score: 4820, name });
+    expect(text).toMatch(/\w$/);
   });
 
   it.each([

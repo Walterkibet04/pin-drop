@@ -16,7 +16,7 @@ The game got better every time I played it. My first three runs show how.
 
 While the game is being developed, it keeps notes on each run in the browser: how far away people were, how long they took to find and how well they were framed. That is how a run turned into a list of things to fix.
 
-After that I tried the game on my phone, and other people played it and liked it. The next thing I chose was the front page: something every player can take home and send to a friend.
+After that I tried the game on my phone, and other people played it and liked it. The next thing I chose was the front page: something every player can take home and send to a friend. When I sent mine on WhatsApp, only the link arrived, without the picture. So the page now has two buttons, one for the picture and one for the link.
 
 ## How I worked with Junie
 

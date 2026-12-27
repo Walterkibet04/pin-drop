@@ -2,25 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Pin Drop: your front page</title>
+<title>Pin Drop: a front page</title>
 <meta name="description" content="A front page made from one photo taken in the dark.">
 <link rel="icon" type="image/svg+xml" href="/pin.svg">
+<meta property="og:title" content="Can you beat this night guard?">
+<meta property="og:description" content="They guarded a trophy in the dark and made the front page. See how it went, then play against their score.">
+<meta property="og:image" content="https://walterkibet04.github.io/pin-drop/player.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 </head>
 <body>
 <main id="front" hidden>
-  <div class="column">
-    <img id="poster" alt="" width="1080" height="1350">
-    <div id="actions">
-      <button id="share" disabled>Share it</button>
-      <a id="beat" class="button alt" href="./">Play Pin Drop</a>
-    </div>
-    <p id="help">Send this to a friend and they play against your score.</p>
+  <img id="poster" alt="" width="1080" height="1350">
+  <div id="for-player">
+    <button id="share" disabled>Share the picture</button>
+    <button id="dare" class="alt">Dare a friend</button>
+    <p>Your friend sees this page and plays against your score. Or <a class="play" href="./">play again</a>.</p>
+  </div>
+  <div id="for-friend">
+    <a class="play button" href="./">Play Pin Drop</a>
+    <p>It takes about a minute. Turn your sound up.</p>
   </div>
 </main>
 <main id="lost" hidden>
   <p>This front page got lost in the post.</p>
   <a class="button" href="./">Play Pin Drop</a>
+</main>
+<main id="no-3d" hidden>
+  <p>This browser can't draw your front page. Its 3D graphics may be switched off. Try another browser, or open the link on your phone.</p>
 </main>
 <div id="stage" aria-hidden="true">
   <canvas id="view"></canvas>

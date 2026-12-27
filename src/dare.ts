@@ -1,4 +1,5 @@
 import { withCommas } from './maths';
+import { readName, writeName } from './names';
 
 export interface Dare {
   score: number;
@@ -6,22 +7,15 @@ export interface Dare {
   name: string;
 }
 
-/** Reads the part after the #, such as "beat=4820.Walter". */
+/** The part after the #, such as "beat=4820.Walter". */
+export const writeDare = ({ score, name }: Dare): string => `beat=${score}${name && `.${writeName(name)}`}`;
+
 export function readDare(hash: string): Dare | undefined {
-  const text = hash.startsWith('#') ? hash.slice(1) : hash;
-  const match = /^beat=(\d+)\.(.*)$/.exec(text);
+  const match = /^#?beat=(\d{1,4})(?:\.(.*))?$/.exec(hash);
   if (!match) return undefined;
-
   const score = Number(match[1]);
-  if (!Number.isSafeInteger(score) || score < 1 || score > 6000) return undefined;
-
-  let name: string;
-  try {
-    name = decodeURIComponent(match[2]);
-  } catch {
-    return undefined;
-  }
-  if (Array.from(name).length > 12) return undefined;
+  const name = readName(match[2] ?? '');
+  if (score < 1 || score > 6000 || name === undefined) return undefined;
   return { score, name };
 }
 

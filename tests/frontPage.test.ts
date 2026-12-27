@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEG, inMetres } from '../src/maths';
 import {
-  PUBLIC_HOME, dareAddress, frontPageAddress, printedAddress, readLink, wordsFor, writeLink, type FrontPage,
+  PUBLIC_HOME, STORIES, dareAddress, frontPageAddress, printedAddress, readLink, wordsFor, writeLink, type FrontPage,
 } from '../src/frontPage';
 
 const page: FrontPage = {
@@ -32,9 +32,16 @@ describe('front page links', () => {
     expect(frontPageAddress('shot', here)).toBe(`${PUBLIC_HOME}page.html#shot`);
   });
 
-  it('marks the address for a friend', () => {
-    expect(dareAddress('shot', 'https://example.com/pin-drop/page.html#other')).toBe('https://example.com/pin-drop/page.html?dare#shot');
-    expect(dareAddress('shot', 'http://localhost:5173/page.html#other')).toBe(`${PUBLIC_HOME}page.html?dare#shot`);
+  it('gives a friend the page with the same headline', () => {
+    const link = writeLink(page);
+    expect(dareAddress(page, 'https://example.com/pin-drop/page.html#other')).toBe(`https://example.com/pin-drop/cloud.html?dare#${link}`);
+    expect(dareAddress(page, 'http://localhost:5173/page.html#other')).toBe(`${PUBLIC_HOME}cloud.html?dare#${link}`);
+    expect(dareAddress({ ...page, caught: 0 }, 'https://example.com/')).toContain('/gone.html?dare#');
+  });
+
+  it('has a picture for every headline', () => {
+    const pictures = Object.keys(import.meta.glob('../public/news/*'));
+    expect(pictures.sort()).toEqual(STORIES.map((story) => `../public/news/${story}.jpg`).sort());
   });
 
   it.each([

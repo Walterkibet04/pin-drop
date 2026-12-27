@@ -6,7 +6,7 @@ import './page.css';
 
 import { writeDare } from './dare';
 import { find } from './dom';
-import { dareAddress, printedAddress, readLink, wordsFor, writeLink, type FrontPage } from './frontPage';
+import { dareAddress, printedAddress, readLink, wordsFor, type FrontPage } from './frontPage';
 import { withCommas } from './maths';
 import { drawFrontPage } from './press';
 import { Stage } from './stage';
@@ -59,17 +59,17 @@ function print(page: FrontPage): Promise<Blob> {
 function offerGame(page: FrontPage): void {
   if (page.total === 0) return;
   const score = withCommas(page.total);
-  find('#for-player .play').textContent = `beat ${score} yourself`;
+  find('#for-player .play').textContent = `Beat ${score} yourself`;
   find('#for-friend .play').textContent = `Beat ${score}`;
   for (const link of document.querySelectorAll<HTMLAnchorElement>('.play')) {
     link.href = `./#${writeDare({ score: page.total, name: page.name })}`;
   }
 }
 
-/** The link goes out on its own. Together with the picture, WhatsApp on a Samsung phone kept only one of them. */
+/** Only the link goes out, and it brings its own picture. Sent together with a file, WhatsApp on a Samsung phone dropped the file. */
 function offerDare(page: FrontPage): void {
   const button = find<HTMLButtonElement>('#dare');
-  const url = dareAddress(writeLink(page), here);
+  const url = dareAddress(page, here);
   const text = page.total > 0
     ? `I guarded a trophy in the dark and got ${withCommas(page.total)}. Can you beat that?`
     : 'I was meant to guard a trophy in the dark. It’s gone. Can you do better?';
@@ -84,10 +84,10 @@ function offerDare(page: FrontPage): void {
 
 /** iPhones only open the share menu straight after a tap, so the picture has to be ready before the button works. */
 function offerPicture(picture: Blob): void {
-  const button = find<HTMLButtonElement>('#share');
+  const button = find<HTMLButtonElement>('#picture');
   const share: ShareData = { files: [new File([picture], FILE_NAME, { type: 'image/jpeg' })] };
   const canShare = navigator.canShare?.(share);
-  button.textContent = canShare ? 'Share the picture' : 'Save the picture';
+  button.textContent = canShare ? 'Send just the picture' : 'Save the picture';
   button.disabled = false;
   button.addEventListener('click', () => {
     if (canShare) openShareMenu(share, () => save(picture));

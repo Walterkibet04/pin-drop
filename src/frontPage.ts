@@ -11,8 +11,8 @@ const homeOf = (here: string): string => (here.startsWith('https://') ? new URL(
 /** The address behind the code on the results. `here` is the game's own address. */
 export const frontPageAddress = (link: string, here: string): string => `${homeOf(here)}page.html#${link}`;
 
-/** The address for a friend. The same page, with playing first instead of sharing. */
-export const dareAddress = (link: string, here: string): string => `${homeOf(here)}page.html?dare#${link}`;
+/** The address for a friend. The same front page, with playing first instead of sharing, and with its headline next to the link in a chat. */
+export const dareAddress = (page: FrontPage, here: string): string => `${homeOf(here)}${storyOf(page)}.html?dare#${writeLink(page)}`;
 
 /** The address in the corner of the front page, for anyone who only gets to see the picture. */
 export const printedAddress = (here: string): string => homeOf(here).replace(/^https:\/\/|\/$/g, '');
@@ -40,14 +40,19 @@ export interface FrontPage {
 
 // The order cannot change, or old links would show the wrong person.
 const INTRUDER_ORDER: readonly IntruderId[] = ['stripes', 'box', 'ghost', 'plant', 'coat', 'cloud'];
-const HEADLINES: Record<IntruderId, [string, string]> = {
+type Story = IntruderId | 'gone';
+const HEADLINES: Record<Story, [string, string]> = {
   stripes: ['Burglar came', 'dressed as one'],
   box: ['Box found', 'with feet'],
   ghost: ['Ghost caught', 'on film'],
   plant: ['Office plant', 'tries to leave'],
   coat: ['Tall man is', 'two people'],
   cloud: ['Cloud arrested', 'indoors'],
+  gone: ['Trophy gone', 'by morning'],
 };
+/** Each one has a picture in public/news, and the build makes a page for it. */
+export const STORIES = Object.keys(HEADLINES);
+const storyOf = ({ caught, shot }: FrontPage): Story => (caught === 0 ? 'gone' : shot.who);
 const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = [
@@ -146,7 +151,7 @@ export function wordsFor(page: FrontPage): { headline: [string, string]; date: s
   }
 
   return {
-    headline: nobodyCaught ? ['Trophy gone', 'by morning'] : HEADLINES[shot.who],
+    headline: HEADLINES[storyOf(page)],
     date: wordsDate(page.date),
     caption: nobodyCaught
       ? `The last anyone saw of the trophy. ${credit}`

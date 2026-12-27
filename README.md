@@ -48,9 +48,9 @@ While someone plays, every photo fills the second screen the moment it is taken,
 
 Every run ends with a front page: the player's best photo, a headline and their score. They type their name and press **Print it**, and a code appears that opens the page on their own phone. When someone plays on a phone, the front page opens straight away.
 
-Nothing is uploaded. The link holds only a few numbers, such as who was there, how far away they were and where the camera was pointing, and the page takes the same photo again from those.
+**Dare a friend** sends a link to it, and the chat shows the headline and a photo next to the link. The friend sees the same front page with a button such as **Beat 4,820**, which starts a game against that score, and the results say who is ahead. **Send just the picture** is for places where a link is no use.
 
-**Share the picture** sends the front page as a picture. **Dare a friend** sends a link to it instead. The friend sees the same page with a button such as **Beat 4,820**, which starts a game against that score, and the results say who is ahead.
+Nothing is uploaded. The link holds only a few numbers, such as who was there, how far away they were and where the camera was pointing, and the page takes the same photo again from those. Chat apps never see those numbers, so `npm run build` also makes a page for each headline, with its own picture from `public/news` to show next to the link.
 
 If you put your own copy online, change `PUBLIC_HOME` in `src/frontPage.ts`. Without a connection, the code points there. The `og:image` lines in `index.html` and `page.html` need the new address too, because chat apps show that picture next to a link.
 

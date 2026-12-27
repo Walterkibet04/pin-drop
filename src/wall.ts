@@ -8,6 +8,7 @@ import './wall.css';
 
 import { find } from './dom';
 import { onLiveMessage, type LiveMessage, type LivePhoto, type LiveTotal } from './live';
+import { withCommas } from './maths';
 import { PIN_COLOURS, TILTS, pinSvg } from './pins';
 import { MAX_ENTRIES, TOP_TEN_KEY, addedEntry, isSameEntry, readEntries, type Entry } from './topTen';
 
@@ -42,7 +43,7 @@ function makePrint({ isNew = false, isHighlighted = false, ...details }: PrintDe
   else place.textContent = String(details.place);
   name.textContent = details.name;
   name.classList.toggle('new', isHighlighted);
-  points.textContent = details.points.toLocaleString('en');
+  points.textContent = withCommas(details.points);
   return print;
 }
 
@@ -137,7 +138,7 @@ function totalScene({ total, headline }: LiveTotal): HTMLElement[] {
   const strip = document.createElement('div');
   strip.className = 'strip';
   strip.append(...run.map(({ photo, name, points }, index) => makePrint({ photo, name, points, index, isNew: true })));
-  return [makeText('total', total.toLocaleString('en')), makeText('headline', headline), strip];
+  return [makeText('total', withCommas(total)), makeText('headline', headline), strip];
 }
 
 function putUp(scene: HTMLElement[], stays: number): void {

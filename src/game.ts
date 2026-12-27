@@ -364,7 +364,7 @@ export class Game {
   private keepPrint(walker: Walker, points: number, caught: boolean, verdict: string): void {
     const { who, distance, sentAt, foundAt, shots } = walker;
     const photo = this.stage.print();
-    this.prints[this.round] = { caught, photo, who, points, distance };
+    this.prints[this.round] = { caught, photo, who, points, distance, shot: this.stage.lastShot! };
     tellTheWall({
       kind: 'photo',
       photo: photo.toDataURL('image/jpeg', 0.8),

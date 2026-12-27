@@ -5,6 +5,6 @@ export default defineConfig({
   base: './',
   build: {
     chunkSizeWarningLimit: 900,
-    rolldownOptions: { input: ['index.html', 'wall.html'] },
+    rolldownOptions: { input: ['index.html', 'wall.html', 'page.html'] },
   },
 });

@@ -1,0 +1,20 @@
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%;margin:0}
+body{background:var(--black);color:var(--paper);font:500 17px/1.5 'Schibsted Grotesk',system-ui,sans-serif}
+[hidden]{display:none!important}
+main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:12px;text-align:center}
+/* As wide as the phone, but never so tall that the buttons fall off the screen. */
+.column{display:flex;flex-direction:column;gap:12px;width:min(100%,540px,max(250px,(100vh - 150px)*.8));width:min(100%,540px,max(250px,(100dvh - 150px)*.8))}
+#poster{display:block;width:100%;height:auto;aspect-ratio:4/5;background:var(--paper)}
+#actions{display:flex;gap:12px}
+#actions>*{flex:1}
+button,a.button{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 12px;border:0;border-radius:4px;background:var(--paper);color:var(--ink);font:700 17px/1 'Schibsted Grotesk',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+a.button.alt{background:none;color:var(--paper);box-shadow:inset 0 0 0 2px var(--paper)}
+button:disabled{opacity:.55;cursor:default}
+button:hover:not(:disabled),a.button:hover{background:#fff}a.button.alt:hover{background:#ffffff1f}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#help{margin:0;color:var(--soft);font-size:14px;line-height:1.35}
+#lost p{margin:0}
+/* The arena is drawn off the page, only to take the photo again. */
+#stage{position:fixed;left:-200vw;top:0;width:1560px;height:1040px;visibility:hidden;pointer-events:none}
+#stage canvas{display:block;width:100%;height:100%}

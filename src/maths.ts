@@ -26,3 +26,9 @@ export function shuffled<T>(items: readonly T[]): T[] {
   }
   return copy;
 }
+
+/** A distance as "2.8". It is rounded to the centimetre first, like in a front-page link, so every screen prints the same number. */
+export const inMetres = (distance: number): string => (Math.round(distance * 100) / 100).toFixed(1);
+
+/** 4820 becomes "4,820". */
+export const withCommas = (points: number): string => points.toLocaleString('en');

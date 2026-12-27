@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { buildArena, type Arena } from './arena';
+import type { Shot } from './frontPage';
 import { DEG } from './maths';
 import { INTRUDERS, INTRUDER_IDS, buildCat, type IntruderId } from './people';
 import { FRAME_HALF_ANGLE } from './rules';
@@ -47,6 +48,10 @@ export class Stage {
   private readonly paper: CanvasRenderingContext2D;
   private readonly grain = filmGrain();
   private hidePhoto = 0;
+  private stageWidth = 0;
+  private placedPerson?: Pick<Shot, 'who' | 'bearing' | 'distance' | 'turn' | 'sway'>;
+  private placedCat?: NonNullable<Shot['cat']>;
+  lastShot?: Shot;
 
   constructor(
     private readonly view: HTMLCanvasElement,
@@ -97,8 +102,8 @@ export class Stage {
     camera.add(flash, flash.target);
   }
 
-  resize(width: number, height: number): void {
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
+  resize(width: number, height: number, pixelRatio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO)): void {
+    this.stageWidth = width;
     this.renderer.setPixelRatio(pixelRatio);
     this.renderer.setSize(width, height, false);
     this.photo.width = this.view.width;
@@ -148,6 +153,7 @@ export class Stage {
 
   /** Sway goes from -1 to 1 with each step, and rocks them from foot to foot. */
   placePerson(who: IntruderId, bearing: number, distance: number, { turn = 0, sway = 0 } = {}): void {
+    this.placedPerson = { who, bearing, distance, turn, sway };
     const model = this.people[who];
     place(model, bearing, distance);
     model.rotation.y += turn;
@@ -156,16 +162,20 @@ export class Stage {
   }
 
   placeCat(bearing: number, distance: number): void {
+    this.placedCat = { bearing, distance };
     place(this.cat, bearing, distance);
   }
 
   hidePerson(who: IntruderId): void {
     this.people[who].visible = false;
+    if (this.placedPerson?.who === who) this.placedPerson = undefined;
   }
 
   hideEveryone(): void {
     for (const model of Object.values(this.people)) model.visible = false;
     this.cat.visible = false;
+    this.placedPerson = undefined;
+    this.placedCat = undefined;
   }
 
   setHouseLights(on: boolean): void {
@@ -187,14 +197,10 @@ export class Stage {
 
   /** Lights the room for one frame and leaves that frame on screen for a moment. */
   takePhoto(heading: number, holdFor: number, brightness = 1): void {
-    this.aim(heading);
-    this.light(brightness);
-    this.house.intensity = 0;
-    this.arena.hall.visible = true;
-    this.renderer.shadowMap.needsUpdate = true;
-    this.render();
-    this.develop();
-    this.restoreRoom();
+    this.lastShot = this.placedPerson
+      ? { ...this.placedPerson, heading, ...(this.placedCat ? { cat: { ...this.placedCat } } : {}) }
+      : undefined;
+    this.expose(heading, brightness);
 
     this.photo.classList.add('on');
     this.white.animate([{ opacity: this.softFlash ? 0.18 : 0.95 * brightness }, { opacity: 0 }], {
@@ -203,6 +209,24 @@ export class Stage {
     });
     window.clearTimeout(this.hidePhoto);
     this.hidePhoto = window.setTimeout(() => this.clearPhoto(), holdFor);
+  }
+
+  retake(shot: Shot): void {
+    this.hideEveryone();
+    this.placePerson(shot.who, shot.bearing, shot.distance, { turn: shot.turn, sway: shot.sway });
+    if (shot.cat) this.placeCat(shot.cat.bearing, shot.cat.distance);
+    this.expose(shot.heading, 1);
+  }
+
+  private expose(heading: number, brightness: number): void {
+    this.aim(heading);
+    this.light(brightness);
+    this.house.intensity = 0;
+    this.arena.hall.visible = true;
+    this.renderer.shadowMap.needsUpdate = true;
+    this.render();
+    this.develop();
+    this.restoreRoom();
   }
 
   clearPhoto(): void {
@@ -233,17 +257,17 @@ export class Stage {
   }
 
   /** The part of the last photo inside the frame, as a picture of its own. */
-  print(): HTMLCanvasElement {
+  print(width = PRINT_WIDTH): HTMLCanvasElement {
     const print = document.createElement('canvas');
-    print.width = PRINT_WIDTH;
-    print.height = PRINT_WIDTH / FRAME_RATIO;
-    const scale = this.photo.width / window.innerWidth;
-    const { x, y, width, height } = this.frame;
+    print.width = width;
+    print.height = width / FRAME_RATIO;
+    const scale = this.photo.width / this.stageWidth;
+    const { x, y, width: frameWidth, height: frameHeight } = this.frame;
     print
       .getContext('2d')!
       .drawImage(
         this.photo,
-        x * scale, y * scale, width * scale, height * scale,
+        x * scale, y * scale, frameWidth * scale, frameHeight * scale,
         0, 0, print.width, print.height,
       );
     return print;

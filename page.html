@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pin Drop: your front page</title>
+<meta name="description" content="A front page made from one photo taken in the dark.">
+<link rel="icon" type="image/svg+xml" href="/pin.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+<main id="front" hidden>
+  <div class="column">
+    <img id="poster" alt="" width="1080" height="1350">
+    <div id="actions">
+      <button id="share" disabled>Share it</button>
+      <a id="beat" class="button alt" href="./">Play Pin Drop</a>
+    </div>
+    <p id="help">Send this to a friend and they play against your score.</p>
+  </div>
+</main>
+<main id="lost" hidden>
+  <p>This front page got lost in the post.</p>
+  <a class="button" href="./">Play Pin Drop</a>
+</main>
+<div id="stage" aria-hidden="true">
+  <canvas id="view"></canvas>
+  <canvas id="shot"></canvas>
+  <div id="white"></div>
+</div>
+<script type="module" src="/src/page.ts"></script>
+</body>
+</html>

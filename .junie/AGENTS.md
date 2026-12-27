@@ -19,7 +19,12 @@ Run the last two before calling a task finished.
 - `src/arena.ts`, `src/people.ts`, `src/shapes.ts`: the 3D models
 - `src/sound.ts`: every sound in the game
 - `src/hud.ts`: the viewfinder and the red pencil
-- `src/results.ts`: the wall of prints after a run
+- `src/results.ts`: what comes after a run: the prints, the player's name and their front page
+- `src/frontPage.ts`: the link to a front page and the words on it, as pure functions
+- `src/press.ts`: draws the front page as a picture
+- `src/code.ts`: the code that phones scan
+- `src/dare.ts`: a friend's score to beat, as pure functions
+- `page.html`, `src/page.ts` and `src/page.css`: the page that shows a front page and shares it
 - `src/topTen.ts`: the names and scores saved on this computer, shared with the second screen
 - `src/live.ts`: photos and totals sent to the second screen while someone plays
 - `wall.html`, `src/wall.ts` and `src/wall.css`: the top ten shown to the crowd

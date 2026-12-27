@@ -7,11 +7,13 @@ import './shared.css';
 import './style.css';
 
 import { readBest } from './bestScore';
+import { dareNote, readDare, type Dare } from './dare';
 import { find, usesTouch } from './dom';
 import { Game } from './game';
 import { Hud } from './hud';
 import { whenQuiet, type Screen } from './idle';
-import { pinUpTypedName } from './results';
+import { withCommas } from './maths';
+import { setDare, signTypedName } from './results';
 import { Sound } from './sound';
 import { Stage } from './stage';
 
@@ -20,6 +22,22 @@ const sound = new Sound();
 const hud = new Hud();
 const game = new Game(stage, sound, hud);
 
+/** At a booth, with ?event in the address, nothing on screen leads away from the game. */
+const isEvent = new URLSearchParams(window.location.search).has('event');
+document.documentElement.classList.toggle('event', isEvent);
+
+/** A friend's score to beat, from a link that ends in #beat=4820.Walter. */
+function showDare(dare: Dare | undefined): void {
+  const note = find('#dare');
+  note.textContent = dare ? dareNote(dare) : '';
+  note.hidden = !dare;
+  setDare(dare);
+}
+
+function readAddress(): void {
+  showDare(isEvent ? undefined : readDare(window.location.hash));
+}
+
 function fitScreen(): void {
   stage.resize(window.innerWidth || 1, window.innerHeight || 1);
   hud.layOut(stage.frame);
@@ -27,7 +45,7 @@ function fitScreen(): void {
 
 function showBest(): void {
   const best = readBest();
-  if (best) find('#best').textContent = `Best on this computer: ${best.toLocaleString('en')}`;
+  if (best) find('#best').textContent = `Best on this computer: ${withCommas(best)}`;
 }
 
 function goHome(): void {
@@ -35,9 +53,11 @@ function goHome(): void {
   game.goHome();
 }
 
-/** Someone else's turn. Keep the last player's name if they typed one, and undo their settings. */
+/** Someone else's turn. Keep the last player's name if they typed one, and forget their settings and their dare. */
 function nextPlayer(): void {
-  pinUpTypedName();
+  signTypedName();
+  showDare(undefined);
+  history.replaceState(null, '', window.location.pathname + window.location.search);
   find<HTMLInputElement>('#soft').checked = false;
   stage.softFlash = false;
   goHome();
@@ -50,7 +70,7 @@ const positionOf = (event: MouseEvent): number =>
 find('#phones').addEventListener('click', (event) => game.start(positionOf(event), 'headphones'));
 find('#speakers').addEventListener('click', (event) => game.start(positionOf(event), 'speakers'));
 find('#again').addEventListener('click', (event) => {
-  pinUpTypedName();
+  signTypedName();
   game.start(positionOf(event));
 });
 find('#skip').addEventListener('click', () => game.skipLessons());
@@ -153,6 +173,7 @@ function watchForQuiet(seconds: number): void {
 
 document.addEventListener('visibilitychange', () => (document.hidden ? sound.pause() : sound.resume()));
 window.addEventListener('resize', fitScreen);
+window.addEventListener('hashchange', readAddress);
 
 let previous = 0;
 function frame(now: number): void {
@@ -168,6 +189,7 @@ function frame(now: number): void {
 
 fitScreen();
 showBest();
+readAddress();
 requestAnimationFrame(frame);
 
 // Lets you poke at the running game from the browser console. Left out of the built version.
